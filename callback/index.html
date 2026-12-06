@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Connecting…</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#16181d,#e8eaed);--mute:light-dark(#5b6470,#9aa3ad)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}
+main{max-width:520px}h1{font-size:28px;margin:0 0 8px}p{color:var(--mute)}a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">Connecting…</h1>
+  <p id="m">Handing the sign-in back to the publishing app on this computer.</p>
+</main>
+<script>
+{
+  const q = location.search;
+  const t = document.getElementById("t"), m = document.getElementById("m");
+  const p = new URLSearchParams(q);
+  if (p.get("error")) {
+    t.textContent = "Sign-in was not completed";
+    m.textContent = "TikTok said: " + p.get("error") + (p.get("error_description") ? " (" + p.get("error_description") + ")" : "");
+  } else if (p.get("code")) {
+    // The code is single-use and useless without the secret verifier held by the local app.
+    location.replace("http://localhost:8765/callback" + q);
+    setTimeout(() => {
+      t.textContent = "Could not reach the app";
+      m.textContent = "Make sure the sign-in command is still running in your terminal, then start it again.";
+    }, 4000);
+  } else {
+    t.textContent = "Nothing to do here";
+    m.textContent = "This page only finishes a sign-in started by our publishing app.";
+  }
+}
+</script>
+</body>
+</html>
